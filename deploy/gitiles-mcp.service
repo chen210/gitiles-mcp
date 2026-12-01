@@ -1,0 +1,15 @@
+[Unit]
+Description=gitiles-mcp: Gitiles browser MCP over Streamable HTTP (:8765)
+After=network-online.target
+
+[Service]
+Type=simple
+# GITILES_MCP_PATH (/<secret>/mcp), GITILES_MCP_ALLOWED_HOSTS, GITILES_MCP_ALLOWED_ORIGINS
+EnvironmentFile=/home/chenxy/.hermes/data/gitiles-mcp.env
+ExecStart=/home/chenxy/ai/mcp/.venv/bin/gitiles-mcp --transport http --host 0.0.0.0 --port 8765
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
